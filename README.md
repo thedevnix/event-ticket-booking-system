@@ -2,35 +2,37 @@
 
 A full-stack Event Ticket Booking System developed as part of the Incubyte Software Engineering Assessment.
 
-The application provides REST APIs for user authentication, event management, ticket booking, booking history, and cancellation. Administrators can manage events and available seats, while authenticated users can discover events and book tickets.
+The application allows users to discover events, book tickets, manage their bookings, and cancel reservations. Administrators can manage events, monitor bookings, and manage seat availability.
 
-## Table of Contents
+## Live Demo
 
-- [Project Overview](#project-overview)
-- [Technology Stack](#technology-stack)
-- [Features](#features)
-- [Project Structure](#project-structure)
-- [Getting Started](#getting-started)
-- [Environment Configuration](#environment-configuration)
-- [Running the Application](#running-the-application)
-- [API Documentation](#api-documentation)
-- [Testing](#testing)
-- [Engineering Practices](#engineering-practices)
-- [My AI Usage](#my-ai-usage)
-- [Project Status](#project-status)
+- **Frontend:** https://eventify-nine-psi.vercel.app/
+- **Backend:** https://eventify-backend-scte.onrender.com/
+- **GitHub Repository:** https://github.com/thedevnix/event-ticket-booking-system
 
-## Project Overview
+## Screenshots
 
-The Event Ticket Booking System is designed to simplify event discovery and ticket reservations.
+### Homepage
+![Eventify Homepage](screenshots/homepage.webp)
 
-The backend follows a modular REST API architecture built with Node.js, Express.js, and MongoDB.
+### Events Listing
+![Events Listing](screenshots/events.webp)
 
-The application implements authentication, role-based authorization, event management, ticket booking, seat availability management, and booking cancellation.
+### Login
+![Login Page](screenshots/login.webp)
+
+### Ticket Booking
+![Booking Screen](screenshots/booking.webp)
+
+### My Bookings
+![My Bookings](screenshots/my-bookings.webp)
+
+### Admin Dashboard
+![Admin Dashboard](screenshots/admin-dashboard.webp)
 
 ## Technology Stack
 
 ### Backend
-
 - Node.js
 - Express.js
 - MongoDB
@@ -42,18 +44,18 @@ The application implements authentication, role-based authorization, event manag
 - Supertest
 
 ### Frontend
-
-- React.js
+- React 19
 - Vite
 - JavaScript
-- CSS
+- Tailwind CSS
+- Axios
+- React Router DOM
+- Framer Motion
 
 ## Features
 
 ### 1. Authentication and Authorization
-
-- User registration.
-- User login.
+- User registration and login.
 - Secure password hashing using bcryptjs.
 - JWT-based authentication.
 - Role-based access control.
@@ -63,31 +65,19 @@ The application implements authentication, role-based authorization, event manag
 ### 2. Event Management
 
 Administrators can:
-
 - Create events.
 - Update event details.
 - Delete events.
 - Add additional seats to existing events.
 
 Authenticated users can:
-
 - View upcoming events.
 - Search events.
 - Filter events by supported criteria.
 
-Event information includes:
-
-- Event code
-- Event name
-- Venue
-- Category
-- Date and time
-- Ticket price
-- Total seats
-- Available seats
+Event information includes event name, venue, category, date and time, ticket price, total seats, and available seats.
 
 ### 3. Ticket Booking
-
 - Authenticated users can book event tickets.
 - Validates ticket quantity.
 - Prevents booking when insufficient seats are available.
@@ -97,7 +87,6 @@ Event information includes:
 - Uses atomic seat updates to reduce the risk of overselling.
 
 ### 4. Booking Management
-
 - View personal booking history.
 - Cancel confirmed bookings.
 - Only the booking owner can cancel their booking.
@@ -113,37 +102,16 @@ event-ticket-booking/
 ├── backend/
 │   ├── src/
 │   │   ├── config/
-│   │   │   └── db.js
-│   │   │
 │   │   ├── controllers/
-│   │   │   ├── auth.controller.js
-│   │   │   ├── booking.controller.js
-│   │   │   └── event.controller.js
-│   │   │
 │   │   ├── middleware/
-│   │   │   ├── auth.middleware.js
-│   │   │   └── admin.middleware.js
-│   │   │
 │   │   ├── models/
-│   │   │   ├── user.model.js
-│   │   │   ├── event.model.js
-│   │   │   └── booking.model.js
-│   │   │
 │   │   ├── routes/
-│   │   │   ├── auth.routes.js
-│   │   │   ├── event.routes.js
-│   │   │   └── booking.routes.js
-│   │   │
 │   │   ├── validators/
-│   │   │   ├── user.validator.js
-│   │   │   └── event.validator.js
-│   │   │
 │   │   ├── app.js
 │   │   └── server.js
-│   │
+│   ├── scripts/
 │   ├── tests/
 │   ├── package.json
-│   ├── package-lock.json
 │   └── .env.example
 │
 ├── frontend/
@@ -153,7 +121,15 @@ event-ticket-booking/
 │   └── index.html
 │
 ├── prompts/
-│   └── .gitkeep
+│   └── eventify_chats.json
+│
+├── screenshots/
+│   ├── homepage.webp
+│   ├── events.webp
+│   ├── login.webp
+│   ├── booking.webp
+│   ├── my-bookings.webp
+│   └── admin-dashboard.webp
 │
 ├── .gitignore
 └── README.md
@@ -163,18 +139,18 @@ event-ticket-booking/
 
 ### Prerequisites
 
-Install the following before running the application:
+Install the following:
 
 - Node.js
 - npm
-- MongoDB
+- MongoDB (local installation or MongoDB Atlas)
 - Git
 
 ### 1. Clone the Repository
 
 ```bash
-git clone <your-repository-url>
-cd event-ticket-booking
+git clone https://github.com/thedevnix/event-ticket-booking-system.git
+cd event-ticket-booking-system
 ```
 
 ### 2. Install Backend Dependencies
@@ -184,7 +160,7 @@ cd backend
 npm install
 ```
 
-## Environment Configuration
+### 3. Configure Backend Environment Variables
 
 Create a `.env` file inside the `backend` directory.
 
@@ -195,19 +171,13 @@ JWT_SECRET=your_secure_secret_key
 JWT_EXPIRES_IN=1d
 ```
 
-Replace `your_secure_secret_key` with a strong secret of your own.
+Replace the example values with your own configuration.
 
-**Important:** Never commit your `.env` file or expose credentials in the repository.
+For MongoDB Atlas, use your Atlas connection string as `MONGO_URI`.
 
-## Running the Application
+### 4. Start the Backend
 
-### 1. Start MongoDB
-
-Make sure your MongoDB service is running locally.
-
-### 2. Start Backend Server
-
-From the `backend` directory:
+From the backend directory:
 
 ```bash
 npm run dev
@@ -219,23 +189,34 @@ The backend server runs at:
 http://localhost:8000
 ```
 
-The API health-check endpoint is:
+Health-check endpoint:
 
 ```text
 GET http://localhost:8000/
 ```
 
-### 3. Start Frontend
+### 5. Configure and Start the Frontend
 
-Open another terminal and navigate to the frontend directory:
+Open another terminal:
 
 ```bash
 cd frontend
 npm install
+```
+
+Create a `.env` file inside the frontend directory:
+
+```env
+VITE_API_URL=http://localhost:8000/api
+```
+
+Start the frontend:
+
+```bash
 npm run dev
 ```
 
-Vite will display the frontend development URL in the terminal.
+Vite will display the local frontend URL in the terminal.
 
 ## API Documentation
 
@@ -249,29 +230,29 @@ All protected routes require a valid JWT access token.
 
 ### Authentication APIs
 
-| Method | Endpoint         | Description                   |
-| ------ | ---------------- | ----------------------------- |
-| POST   | `/auth/register` | Register a new user           |
-| POST   | `/auth/login`    | Authenticate an existing user |
+| Method | Endpoint | Description |
+|---|---|---|
+| POST | `/auth/register` | Register a new user |
+| POST | `/auth/login` | Authenticate an existing user |
 
 ### Event APIs
 
-| Method | Endpoint                | Access             |
-| ------ | ----------------------- | ------------------ |
-| POST   | `/events`               | Admin              |
-| GET    | `/events`               | Authenticated user |
-| GET    | `/events/search`        | Authenticated user |
-| PUT    | `/events/:id`           | Admin              |
-| DELETE | `/events/:id`           | Admin              |
-| POST   | `/events/:id/book`      | Authenticated user |
-| POST   | `/events/:id/add-seats` | Admin              |
+| Method | Endpoint | Access |
+|---|---|---|
+| POST | `/events` | Admin |
+| GET | `/events` | Authenticated user |
+| GET | `/events/search` | Authenticated user |
+| PUT | `/events/:id` | Admin |
+| DELETE | `/events/:id` | Admin |
+| POST | `/events/:id/book` | Authenticated user |
+| POST | `/events/:id/add-seats` | Admin |
 
 ### Booking APIs
 
-| Method | Endpoint               | Description                       |
-| ------ | ---------------------- | --------------------------------- |
-| GET    | `/bookings/me`         | Retrieve personal booking history |
-| POST   | `/bookings/:id/cancel` | Cancel a booking                  |
+| Method | Endpoint | Description |
+|---|---|---|
+| GET | `/bookings/me` | Retrieve personal booking history |
+| POST | `/bookings/:id/cancel` | Cancel a booking |
 
 ### Authentication Header
 
@@ -308,15 +289,19 @@ cd backend
 npm test
 ```
 
-### Latest Recorded Test Results
+### Latest Test Results
 
-| Metric            | Result |
-| ----------------- | -----: |
-| Test Files Passed |     12 |
-| Tests Passed      |     81 |
-| Tests Failed      |      0 |
+The latest test execution completed successfully.
 
-The existing test suite covers:
+| Metric | Result |
+|---|---:|
+| Test Files Passed | 12 |
+| Tests Passed | 96 |
+| Tests Failed | 0 |
+
+**All 96 automated tests passed across 12 test files.**
+
+The test suite covers:
 
 - Authentication and login.
 - Request validation.
@@ -326,8 +311,6 @@ The existing test suite covers:
 - Booking controller and booking model.
 - Booking history.
 - Application health-check endpoint.
-
-These results represent the latest recorded test execution and should be updated after subsequent test runs.
 
 ## Engineering Practices
 
@@ -344,6 +327,16 @@ The project follows these engineering practices:
 - Automated testing using Vitest and Supertest.
 - Environment variables for sensitive configuration.
 
+## Deployment
+
+The application is deployed using:
+
+- **Frontend:** Vercel
+- **Backend:** Render
+- **Database:** MongoDB Atlas
+
+Live application: https://eventify-nine-psi.vercel.app/
+
 ## My AI Usage
 
 AI tools were used as development assistants during this assessment.
@@ -357,19 +350,21 @@ AI assistance included:
 - Reviewing test cases and validation logic.
 - Improving code readability and documentation.
 
-All AI-assisted suggestions and code were reviewed, understood, tested, and integrated by the developer.
+AI-assisted suggestions and code were reviewed, understood, tested, and integrated by the developer.
 
-The `prompts/` directory is maintained to provide the relevant AI conversation history as required by the assessment.
+The `prompts/` directory contains assessment-related AI conversation records. These records are provided to document the AI-assisted development process.
 
 AI assistance was used as a learning and development aid. The developer remains responsible for the final implementation and submitted work.
 
 ## Project Status
 
-**Backend:** Core API functionality implemented. The latest recorded automated test run passed all 81 tests across 12 test files.
+**Backend:** Implemented and deployed. The latest automated test execution passed all 96 tests across 12 test files.
 
-**Frontend:** Initial React and Vite project setup completed. User interface development and backend integration are in progress.
+**Frontend:** Implemented and deployed.
 
-**Documentation:** Initial project documentation prepared. Further updates will be made as development progresses.
+**Database:** Connected using MongoDB Atlas.
+
+**Documentation:** Project setup, API information, screenshots, testing results, and AI usage documented.
 
 ## Author
 
